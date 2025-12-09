@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel - Estacionamento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="verificarLogin(); carregarTabela();">
+<header class="topo">
+    <h1>Painel de Controle do Estacionamento</h1>
+    <nav>
+        <button onclick="logout()" class="btn-nav">Sair</button>
+    </nav>
+</header>
+
+<main class="intro">
+
+    <h2>Registrar Entrada</h2>
+
+    <section class="form-container">
+        <form class="form-box" onsubmit="registrarEntrada(event)">
+            <label for="placa">Placa do veículo</label>
+            <input type="text" id="placa" required minlength="7" placeholder="ABC-1234">
+
+            <label for="modelo">Modelo do veículo</label>
+            <input type="text" id="modelo" required placeholder="Ex: Onix">
+
+            <button class="btn">Registrar Entrada</button>
+        </form>
+    </section>
+
+    <h2 style="margin-top:40px;">Veículos no Estacionamento</h2>
+
+    <table id="tabelaVagas">
+        <thead>
+        <tr>
+            <th>Placa</th>
+            <th>Modelo</th>
+            <th>Entrada</th>
+            <th>Ação</th>
+        </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</main>
+
+<footer>
+    <p>&copy; 2025 - Sistema de Estacionamento</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
